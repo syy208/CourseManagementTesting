@@ -22,6 +22,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: 自动编译（字节码编译 + 语法检查）
+        run: |
+          python -m compileall -q app tests
+
+      - name: 自动打包（生成 wheel + sdist）
+        run: |
+          pip install build
+          python -m build
+
       - name: 执行 REST 接口测试
         run: |
           pytest tests/test_api.py -v --html=report.html --self-contained-html
@@ -31,3 +40,9 @@ jobs:
         with:
           name: pytest-html-report
           path: report.html
+
+      - name: 上传打包产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-packages
+          path: dist/
