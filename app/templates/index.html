@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课程管理首页</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      background: #f4f6f9;
+      color: #2c3e50;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, #4a90d9 0%, #6c5ce7 100%);
+      color: #fff;
+    }
+    header h1 { font-size: 20px; }
+    .user-info { font-size: 14px; }
+    .user-info a {
+      color: #fff;
+      margin-left: 12px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .card h2 { font-size: 16px; margin-bottom: 14px; color: #34495e; }
+    form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    form input, form select {
+      padding: 9px 12px;
+      border: 1px solid #dcdfe6;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      min-width: 120px;
+    }
+    form input:focus, form select:focus { border-color: #4a90d9; }
+    form input[name="q"] { flex: 1; }
+    form button {
+      padding: 9px 20px;
+      background: #4a90d9;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    form button:hover { background: #3b7bc4; }
+    .error {
+      background: #fdecea;
+      color: #c0392b;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid #eef1f5;
+    }
+    th { background: #f8fafc; color: #666; font-weight: 600; }
+    tr:hover td { background: #fafbfd; }
+    .empty { color: #aaa; text-align: center; padding: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>在线课程管理系统</h1>
+    <div class="user-info">
+      欢迎，<span id="username">{{ username }}</span>
+      <a href="/logout">退出登录</a>
+    </div>
+  </header>
+
+  <main>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <section class="card">
+      <h2>课程查询</h2>
+      <form id="search-form" method="get" action="/index">
+        <input type="text" name="q" placeholder="输入课程名称或教师关键字" value="{{ keyword }}">
+        <select name="category">
+          <option value="">全部分类</option>
+          {% for c in categories %}
+          <option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">搜索</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>新增课程</h2>
+      <form id="add-form" method="post" action="/course">
+        <input type="text" name="name" placeholder="课程名称" required>
+        <input type="text" name="teacher" placeholder="授课教师" required>
+        <select name="category">
+          {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+        </select>
+        <input type="number" name="credits" placeholder="学分" min="1" required>
+        <button type="submit">新增课程</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>课程列表（共 {{ courses|length }} 门）</h2>
+      <table id="course-table">
+        <thead>
+          <tr>
+            <th>编号</th><th>课程名称</th><th>授课教师</th><th>分类</th><th>学分</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in courses %}
+          <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.name }}</td>
+            <td>{{ c.teacher }}</td>
+            <td>{{ c.category }}</td>
+            <td>{{ c.credits }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="empty">暂无课程数据</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

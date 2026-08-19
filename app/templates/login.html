@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户登录</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #4a90d9 0%, #6c5ce7 100%);
+    }
+    .login-card {
+      width: 360px;
+      padding: 40px 36px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+    .login-card h1 {
+      font-size: 22px;
+      color: #2c3e50;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #95a5a6;
+      margin-bottom: 24px;
+    }
+    .login-card label {
+      display: block;
+      text-align: left;
+      font-size: 14px;
+      color: #555;
+      margin: 12px 0 6px;
+    }
+    .login-card input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #dcdfe6;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .login-card input:focus {
+      border-color: #4a90d9;
+    }
+    .login-card button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 12px;
+      background: linear-gradient(135deg, #4a90d9, #6c5ce7);
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      letter-spacing: 4px;
+    }
+    .login-card button:hover { opacity: 0.92; }
+    .error {
+      background: #fdecea;
+      color: #c0392b;
+      font-size: 13px;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .hint {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #b0b0b0;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <h1>在线课程管理系统</h1>
+    <p class="subtitle">Course Management System</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" action="/login">
+      <label for="username">用户名</label>
+      <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+      <label for="password">密码</label>
+      <input type="password" id="password" name="password" placeholder="请输入密码" required>
+      <button type="submit">登 录</button>
+    </form>
+    <p class="hint">测试账号：admin / teacher / student，密码均为 123456</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 虚拟环境（不提交）
+venv/
+
+# 浏览器驱动（大文件，可重新下载）
+chromedriver.exe
+chromedriver-win64/
+
+# 测试产物
+tests/screenshots/
+report.html
+.pytest_result.xml
+
+# IDE
+.idea/
+.vscode/
+*.log

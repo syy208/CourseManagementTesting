@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "course-management-testing"
+version = "0.1.0"
+description = "在线课程管理系统软件测试实践（课程结课作业）"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.0.0",
+    "requests>=2.31.0",
+    "pytest>=8.0.0",
+    "pytest-html>=4.1.0",
+    "selenium>=4.15.0",
+]
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.setuptools.package-data]
+app = ["templates/*.html"]
